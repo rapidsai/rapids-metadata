@@ -13,9 +13,10 @@
 # limitations under the License.
 
 import os.path
+from pathlib import Path
 
 import pytest
-from rapids_metadata import rapids_version
+from rapids_metadata import all_metadata, rapids_version
 
 
 @pytest.mark.parametrize(
@@ -40,3 +41,15 @@ def test_get_rapids_version(tmp_path, dirname, version):
             rapids_version.get_rapids_version(abs_dir)
     else:
         assert rapids_version.get_rapids_version(abs_dir) == version
+
+
+@pytest.mark.parametrize("directory", [Path("repo"), Path("repo/src")])
+def test_get_current_version_from_relative_path(tmp_path, monkeypatch, directory):
+    repo = tmp_path / "repo"
+    (repo / "src").mkdir(parents=True)
+    (repo / "VERSION").write_text("26.10.00\n", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+
+    assert all_metadata.get_current_version(directory) == all_metadata.get_version(
+        "26.10"
+    )
