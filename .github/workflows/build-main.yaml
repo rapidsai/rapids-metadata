@@ -18,6 +18,7 @@ jobs:
     uses: ./.github/workflows/checks-and-builds.yaml
     with:
       build_type: branch
+      build_workflow_name: build-main.yaml
       publish: false
     secrets:
       CONDA_RAPIDSAI_WHEELS_NIGHTLY_TOKEN: ${{ secrets.CONDA_RAPIDSAI_WHEELS_NIGHTLY_TOKEN }}
