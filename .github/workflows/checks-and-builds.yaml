@@ -6,6 +6,12 @@ on:
         type: string
       publish:
         type: boolean
+      build_workflow_name:
+        description: |
+          Filename of the calling workflow (e.g. build-tag.yaml). Publish jobs use it to find
+          this run's artifacts instead of the RAPIDS default of build.yaml, which this repo lacks.
+        type: string
+        required: true
     secrets:
       CONDA_RAPIDSAI_WHEELS_NIGHTLY_TOKEN:
         required: true
@@ -71,6 +77,7 @@ jobs:
       build_type: ${{ inputs.build_type }}
       package-name: rapids-metadata
       publish_to_pypi: true
+      build_workflow_name: ${{ inputs.build_workflow_name }}
     if: ${{ inputs.publish }}
     permissions:
       actions: read
@@ -87,6 +94,7 @@ jobs:
     uses: rapidsai/shared-workflows/.github/workflows/conda-upload-packages.yaml@main
     with:
       build_type: ${{ inputs.build_type }}
+      build_workflow_name: ${{ inputs.build_workflow_name }}
     if: ${{ inputs.publish }}
     permissions:
       actions: read
